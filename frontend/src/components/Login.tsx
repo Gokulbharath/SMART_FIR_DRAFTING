@@ -37,22 +37,10 @@ const Login: React.FC = () => {
 
     try {
       const result = await login(email, password);
-
-      // Results may be undefined if loginAPI threw earlier
-      if (result && result.user) {
-        const role = result.user.role;
-        if (role) {
-          const redirectPath = ROLE_PATHS[role] || '/dashboard';
-          console.log('Login successful. Redirecting to:', redirectPath);
-          navigate(redirectPath);
-        } else {
-          console.warn('Login succeeded but role missing, defaulting to /dashboard');
-          navigate('/dashboard');
-        }
-      } else {
-        console.warn('Login response invalid, redirecting to dashboard');
-        navigate('/dashboard');
-      }
+      const role = result?.user?.role;
+      const redirectPath = role ? (ROLE_PATHS[role] || '/dashboard') : '/dashboard';
+      console.log('Login successful. Redirecting to:', redirectPath);
+      navigate(redirectPath);
     } catch (err: any) {
       console.error('Login error:', err);
       setError('Invalid credentials. Please try again.');
